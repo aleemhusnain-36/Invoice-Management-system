@@ -1,0 +1,463 @@
+/* A4 print — UAE tax invoice pad */
+.invoice-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 12mm 14mm;
+  background: #fff;
+  color: #111;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 11pt;
+  line-height: 1.25;
+  box-sizing: border-box;
+}
+
+.invoice-sheet.theme-minimal {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  border: none;
+}
+
+.invoice-sheet.theme-minimal .inv-table th,
+.invoice-sheet.theme-minimal .inv-table td {
+  border-color: #ccc;
+}
+
+.invoice-sheet.theme-navy {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.invoice-sheet.theme-navy .inv-title {
+  background: #0f2940;
+  color: #fff;
+  padding: 6px 8px;
+  margin: 0 -2mm 8mm;
+}
+
+.invoice-sheet.theme-navy .inv-table thead th {
+  background: #e8eef4;
+}
+
+/* BETTERWAY pad — stamp header like reference */
+.invoice-sheet.theme-betterway {
+  font-family: 'Times New Roman', Times, serif;
+  padding-top: 10mm;
+}
+
+.inv-betterway-stamp {
+  margin-bottom: 5mm;
+}
+
+.inv-betterway-stamp-inner {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10px 12px;
+  border: 3px double #1e3a5f;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow: inset 0 0 0 1px rgba(30, 58, 95, 0.12);
+}
+
+.inv-pad-logo {
+  flex-shrink: 0;
+}
+
+.inv-pad-logo-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+}
+
+.inv-logo-wrap {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.inv-company-logo-img {
+  max-width: 56mm;
+  max-height: 22mm;
+  object-fit: contain;
+}
+
+.inv-betterway-stamp-text {
+  text-align: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.inv-betterway-stamp .inv-title {
+  margin-bottom: 4px;
+  font-size: 13pt;
+}
+
+.inv-betterway-stamp .inv-company-name {
+  font-size: 11pt;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.inv-betterway-contact {
+  margin-top: 4px;
+  font-size: 10pt;
+}
+
+.inv-sep {
+  opacity: 0.6;
+}
+
+.inv-arabic {
+  font-family: 'Segoe UI', 'Traditional Arabic', 'Arabic Typesetting', Tahoma, sans-serif;
+  font-size: 12pt;
+  line-height: 1.4;
+  direction: rtl;
+  margin: 4px 0 6px;
+  color: #0f172a;
+}
+
+.inv-arabic-center {
+  text-align: center;
+}
+
+.inv-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 14pt;
+  letter-spacing: 0.04em;
+  margin-bottom: 6mm;
+  text-transform: uppercase;
+}
+
+.inv-company-block {
+  text-align: center;
+  margin-bottom: 5mm;
+}
+
+.inv-company-name {
+  font-weight: 700;
+  font-size: 12pt;
+  margin-bottom: 2mm;
+}
+
+.inv-line {
+  font-size: 10.5pt;
+}
+
+.inv-trn {
+  margin-top: 2mm;
+}
+
+.inv-company-fixed-trn {
+  font-size: 10pt;
+  font-weight: 600;
+  margin-bottom: 2mm;
+  text-align: center;
+}
+
+.inv-label {
+  font-weight: 600;
+}
+
+/* Client block above table */
+.inv-client-above-table {
+  border: none;
+  padding: 8px 10px;
+  margin-bottom: 2mm;
+  background: #fafafa;
+}
+
+.theme-betterway .inv-client-above-table {
+  border: none;
+  background: #fff;
+}
+
+.inv-top-corners {
+  display: flex;
+  justify-content: space-between;
+  gap: 8mm;
+  margin-bottom: 1.5mm;
+  font-size: 10.5pt;
+}
+
+.inv-pdf-tax-title {
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 12pt;
+  margin: -4px 0 4mm;
+}
+
+.inv-corner-left,
+.inv-corner-right {
+  white-space: nowrap;
+}
+
+.inv-section-label {
+  font-weight: 700;
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+  color: #334155;
+}
+
+.inv-meta-tight {
+  margin-bottom: 4mm;
+  flex-wrap: wrap;
+  gap: 6mm 12mm;
+}
+
+.inv-meta-month {
+  width: 100%;
+}
+
+.inv-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8mm;
+  margin-bottom: 2mm;
+  font-size: 10.5pt;
+}
+
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-bottom: 3mm;
+  margin-top: 5mm;
+  font-size: 9.5pt;
+  background: rgba(230, 230, 250, 0.3);
+}
+
+.inv-table tr.inv-total-row td {
+  border-top: 2px solid #000;
+  font-weight: 700;
+  background: #f9f9f9;
+}
+
+.inv-table tr.inv-deduction-row td {
+  border-top: 1px dashed #666;
+  font-weight: 600;
+  color: #c00;
+}
+
+.inv-table tr.inv-grand-total-row-in-table td {
+  border-top: 2px solid #000;
+  font-weight: 800;
+  font-size: 1.1rem;
+  background: #eee;
+}
+
+.inv-words-below-table {
+  margin-top: 15px;
+  display: block;
+}
+
+.inv-words-below-table .inv-label {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.inv-table th,
+.inv-table td {
+  border: 2px solid #000;
+  padding: 10px 14px;
+  vertical-align: middle;
+  word-wrap: break-word;
+  line-height: 1.35;
+}
+
+.inv-table td {
+  font-size: 10.5pt;
+}
+
+.inv-table thead th {
+  text-align: center;
+  font-weight: 600;
+  font-size: 9.5pt;
+  line-height: 1.15;
+  background: rgba(160, 160, 246, 0.85); /* lavender with slight transparency */
+}
+
+.c-sr {
+  width: 6%;
+}
+.c-desc {
+  width: 22%;
+}
+.c-hours {
+  width: 9%;
+}
+.c-price {
+  width: 11%;
+}
+.c-taxable {
+  width: 12%;
+}
+.c-vatp {
+  width: 10%;
+}
+.c-vat {
+  width: 11%;
+}
+.c-net {
+  width: 14%;
+}
+
+.inv-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-total-row .total-label {
+  text-align: right;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Amount in words — directly under table */
+.inv-words-below-table {
+  border: none;
+  padding: 8px 10px;
+  margin-bottom: 5mm;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  background: #fff;
+}
+
+.theme-betterway .inv-words-below-table {
+  border: none;
+}
+
+/* BETTERWAY PDF template — full-page scan behind dynamic fields */
+.invoice-sheet.theme-betterway-pdf.inv-pdf-sheet {
+  position: relative;
+  padding: 0;
+  min-height: 297mm;
+  background: #fff;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.inv-pdf-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%;
+}
+
+.inv-pdf-content {
+  position: relative;
+  z-index: 1;
+  /* Push content below pre-printed header/logo on the pad — tune --pdf-content-top if misaligned */
+  padding: var(--pdf-content-top, 46mm) var(--pdf-content-x, 6mm) 10mm;
+  box-sizing: border-box;
+}
+
+.inv-pdf-loading,
+.inv-pdf-error {
+  position: relative;
+  z-index: 2;
+  padding: 8px 12px;
+  margin: 8px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.inv-pdf-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.theme-betterway-pdf .inv-client-above-table {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(30, 58, 95, 0.35);
+}
+
+.theme-betterway-pdf .inv-table th,
+.theme-betterway-pdf .inv-table td {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.theme-betterway-pdf .inv-words-below-table {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(30, 58, 95, 0.35);
+}
+
+@media print {
+  .theme-betterway-pdf.inv-pdf-sheet {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .inv-pdf-loading,
+  .inv-pdf-error {
+    display: none !important;
+  }
+}
+
+.inv-footer-block {
+  margin-top: 2mm;
+  font-size: 10.5pt;
+}
+
+.inv-company-fixed-sign {
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 3mm;
+}
+
+.inv-client-trn {
+  margin-top: 3mm;
+  margin-bottom: 2mm;
+}
+
+.inv-client-name {
+  font-weight: 700;
+  font-size: 11pt;
+  margin: 2mm 0;
+  text-transform: uppercase;
+}
+
+.inv-client-addr {
+  font-size: 10pt;
+  white-space: pre-wrap;
+}
+
+.inv-signature-row {
+  margin: 6mm 0 2mm;
+  font-size: 10.5pt;
+}
+
+.inv-month-line {
+  margin: 0 0 1.5mm;
+  font-size: 10.5pt;
+}
+
+.theme-classic .inv-table th,
+.theme-classic .inv-table td {
+  border-color: #000;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  .invoice-sheet {
+    width: auto;
+    min-height: auto;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+  }
+}
