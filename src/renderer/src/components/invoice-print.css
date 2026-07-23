@@ -278,30 +278,38 @@
   font-weight: 600;
   font-size: 9.5pt;
   line-height: 1.15;
-  background: rgba(160, 160, 246, 0.85); /* lavender with slight transparency */
+  background: rgba(160, 160, 246, 0.85);
+  /* lavender with slight transparency */
 }
 
 .c-sr {
   width: 6%;
 }
+
 .c-desc {
   width: 22%;
 }
+
 .c-hours {
   width: 9%;
 }
+
 .c-price {
   width: 11%;
 }
+
 .c-taxable {
   width: 12%;
 }
+
 .c-vatp {
   width: 10%;
 }
+
 .c-vat {
   width: 11%;
 }
+
 .c-net {
   width: 14%;
 }
